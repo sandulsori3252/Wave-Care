@@ -1,0 +1,1022 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>    <script>
+        window.addEventListener('error', function(e) {
+            alert('JS Error: ' + e.message + '\nFile: ' + e.filename + '\nLine: ' + e.lineno);
+        });
+        window.addEventListener('unhandledrejection', function(e) {
+            alert('JS Promise Error: ' + e.reason);
+        });
+    </script>
+<script>
+window.addEventListener('error', function(e) {
+    document.title = 'ERR|' + e.lineno + '|' + e.message;
+});
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-WaveCare (耳?댁썾?대툕耳?? | 源딆? ?섎㈃, 紐낆긽, 洹몃━怨??대㈃???됱삩</title>
+    <meta name="description" content="吏移??쇱긽 ???섎쭔???꾪븳 ?됱삩???뚮룄. K-WaveCare?먯꽌 留욎땄??紐낆긽 媛?대뱶, ?꾨━誘몄뾼 ?섎㈃ ?ъ슫?? 洹몃━怨?媛먯젙 遺꾩꽍???듯빐 留덉쓬??硫댁뿭?μ쓣 ?ㅼ슦?몄슂.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Canvas for Ambient Visuals -->
+    <div class="ambient-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" id="logo-link">
+                <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logo-circle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#80b3ff"/>
+                            <stop offset="100%" stop-color="#d980ff"/>
+                        </linearGradient>
+                        <linearGradient id="logo-wave-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#80b3ff"/>
+                            <stop offset="50%" stop-color="#9980ff"/>
+                            <stop offset="100%" stop-color="#b380ff"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Background Circle -->
+                    <circle cx="50" cy="50" r="47" fill="#080d26" opacity="0.3" />
+                    <!-- Circle Border -->
+                    <circle cx="50" cy="50" r="47" fill="none" stroke="url(#logo-circle-grad)" stroke-width="2.5" />
+                    
+                    <!-- Overlapping waves matching the image's structure -->
+                    <path d="M 12 50 Q 25 30 38 48 T 62 48 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="1.8" opacity="0.4" stroke-linecap="round" />
+                    <path d="M 12 50 Q 25 38 38 49 T 62 51 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="2.5" opacity="0.7" stroke-linecap="round" />
+                    <path d="M 12 50 Q 26 22 40 48 T 60 52 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="3" opacity="0.9" stroke-linecap="round" />
+                    <!-- Overlapping waves going down to match the image -->
+                    <path d="M 12 50 Q 28 50 38 52 T 50 18 T 62 82 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="2" opacity="0.8" stroke-linecap="round" />
+                    <path d="M 12 50 Q 28 50 38 52 T 50 25 T 62 75 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="1.5" opacity="0.6" stroke-linecap="round" />
+                    <path d="M 12 50 Q 28 50 38 52 T 50 32 T 62 68 T 88 50" fill="none" stroke="url(#logo-wave-grad)" stroke-width="1" opacity="0.4" stroke-linecap="round" />
+
+                    <!-- K-WaveCare text in the center -->
+                    <text x="50" y="52" font-family="'Outfit', 'Noto Sans KR', sans-serif" font-weight="900" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#ffffff" stroke="#000000" stroke-width="2.5" paint-order="stroke fill" stroke-linejoin="round" letter-spacing="-0.9">K-WaveCare</text>
+                </svg>
+                <span class="logo-text">K-WaveCare</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-section="home">??/a>
+                <a href="#" class="nav-item" data-section="dashboard">??쒕낫??/a>
+                <a href="#" class="nav-item" data-section="diagnose">?섎㈃ ?먭?吏꾨떒</a>
+                <a href="#" class="nav-item" data-section="challenge">7??梨뚮┛吏</a>
+                <a href="#" class="nav-item" data-section="breathe">?명씉 媛?대뱶</a>
+                <a href="#" class="nav-item" data-section="pricing" id="pricing-nav-btn">硫ㅻ쾭??/a>
+            </nav>
+            <div class="user-actions">
+                <button class="btn btn-secondary premium-badge-btn" id="premium-status-badge">
+                    <span class="icon">?몣</span> <span class="badge-text">Free 泥댄뿕 以?/span>
+                </button>
+                <button class="btn btn-primary" id="header-cta-btn">??쒕낫???쒖옉</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <!-- SECTION 1: LANDING PAGE -->
+        <section id="sec-home" class="view-section active">
+            <div class="hero-container">
+                <div class="hero-text-content">
+                    <div class="pill-info">留덉쓬 梨숆? & 源딆? ?섎㈃ ??1??踰ㅼ튂留덊겕</div>
+                    <h1>?섎（ 10遺?<br><span class="gradient-text">?섎? 源⑥슦???됱삩???뚮룄</span></h1>
+                    <p class="hero-subtitle">
+                        ?뚮??ㅻ윭???쇱긽 ?띿뿉???섎? 李얜뒗 ?쒓컙. K-WaveCare??怨쇳븰?곸씤 ?ㅻ뵒???뚮씪?? 紐낆긽 ?ъ젙, 洹몃━怨?留덉쓬 ?몃옒?뱀쓣 ?듯빐 ??源딆? ?좉낵 李⑤텇??留덉쓬???좊Ъ?섏꽭??
+                    </p>
+                    <div class="hero-ctas">
+                        <button class="btn btn-primary btn-lg" id="hero-start-btn">吏湲??쒖옉?섍린 (臾대즺)</button>
+                        <button class="btn btn-secondary btn-lg" id="hero-pricing-btn">?꾨━誘몄뾼 援щ룆 ?뚮옖</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-val">96%</span>
+                            <span class="stat-lbl">?ㅽ듃?덉뒪 ?꾪솕 ?④낵</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">100+</span>
+                            <span class="stat-lbl">?뺣? ?ㅻ뵒???ъ슫??/span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">4.9??/span>
+                            <span class="stat-lbl">?ъ슜??留뚯”???먯닔</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual-content">
+                    <div class="visual-mockup">
+                        <div class="screen-frame">
+                            <div class="screen-header">
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                            <div class="screen-body">
+                                <div class="mock-card">
+                                    <div class="mock-card-header">
+                                        <div class="mock-avatar"></div>
+                                        <div class="mock-meta">
+                                            <div class="mock-title">?ㅻ뒛???뚮룄 (Daily Wave)</div>
+                                            <div class="mock-sub">?뺤떊 留묎쾶 源⑥슦湲???10遺?/div>
+                                        </div>
+                                    </div>
+                                    <div class="mock-wave-container">
+                                        <div class="mock-wave wave-1"></div>
+                                        <div class="mock-wave wave-2"></div>
+                                        <div class="mock-wave wave-3"></div>
+                                    </div>
+                                    <div class="mock-play-btn play-audio-btn" data-title="?ㅻ뒛???뚮룄: ?대㈃??肉뚮━?대━湲? data-type="meditation" data-src="synthesized-waves">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8 5V19L19 12L8 5Z" fill="white"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="mock-small-cards">
+                                    <div class="m-card">
+                                        <span>?뙄 ?쒖＜ ?몃Ⅸ ?뚮룄</span>
+                                        <span class="m-badge">Active</span>
+                                    </div>
+                                    <div class="m-card">
+                                        <span>?뙔 源딆? ?섎㈃ ?ㅽ넗由?/span>
+                                        <span class="m-badge premium">PRO</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid Overview -->
+            <div class="features-section">
+                <div class="section-title-wrap">
+                    <h2>K-WaveCare留뚯쓽 李⑤퀎?붾맂 ?몄뀡</h2>
+                    <p>?뱀떊???ъ떊 ?곹깭??理쒖쟻?붾맂 留욎땄???뺤떊 ?곕땲???붾（?섏쓣 ?쒓났?⑸땲??</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">?쭣?띯셽截?/div>
+                        <h3>留덉쓬 ?뺣룉 紐낆긽</h3>
+                        <p>諛붿걶 吏곸옣?? ?숈깮?ㅼ쓣 ?꾪븳 媛먯젙怨??앷컖 ?뺣━ 肄붿뒪. ?쇱긽???됲솕瑜?利됯컖?곸쑝濡?梨꾩썙以띾땲??</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">?뙆</div>
+                        <h3>媛먯꽦 ?섎㈃ ?먯꽭??/h3>
+                        <p>?ㅼ뼇???대젅?댄꽣媛 ?띿궘?대벏 ?ㅻ젮二쇰뒗 ?먯뿰 ???꾨뒔???댁빞湲? 移⑤????뺣뒗 利됱떆 源딆? ?섎㈃???좊룄?⑸땲??</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">?럾截?/div>
+                        <h3>?쒕꽕留덊떛 ?ъ슫??誘뱀꽌</h3>
+                        <p>?뚮룄, 鍮? 紐⑤떏遺??뚮━瑜???留섎?濡?議고빀?섎뒗 ?몄긽 ???섎굹肉먯씤 ?섎쭔???먯뿰 ?뚰뼢 誘뱀꽌 ?쒖뒪??</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">?뱢</div>
+                        <h3>留덉쓬 湲곕줉 諛??몃옒??/h3>
+                        <p>留ㅼ씪??媛먯젙??洹?ъ슫 ?대え吏? ?④퍡 湲곕줉?섍퀬 二쇨컙/?붽컙 蹂??洹몃옒?꾨? ?뺤씤?섏뿬 ?대㈃???깆같?⑸땲??</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DASHBOARD -->
+        <section id="sec-dashboard" class="view-section">
+            <div class="dashboard-header-container">
+                <div class="welcome-user">
+                    <h2>?덈뀞?섏꽭?? <span class="user-name-placeholder">?ы뻾??/span>???몝</h2>
+                    <p>?ㅻ뒛 ?섎（???대뼚?⑤굹?? ?좎떆 ?명씉?섎ŉ ?대㈃???뚮룄瑜??먭뺨蹂댁꽭??</p>
+                </div>
+                <div class="user-stats-bar">
+                    <div class="dash-stat">
+                        <span class="dash-stat-num" id="stat-streak">0</span>
+                        <span class="dash-stat-label">?곗냽 紐낆긽??/span>
+                    </div>
+                    <div class="dash-stat">
+                        <span class="dash-stat-num" id="stat-minutes">0</span>
+                        <span class="dash-stat-label">?꾩쟻 紐낆긽(遺?</span>
+                    </div>
+                    <div class="dash-stat">
+                        <span class="dash-stat-num" id="stat-sessions">0</span>
+                        <span class="dash-stat-label">?꾨즺 ?몄뀡</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Main Dashboard Column -->
+                <div class="dash-main-col">
+                    <!-- ?섎㈃ ?먭?吏꾨떒 ?띾낫 諛곕꼫 (?섏씡??源붾븣湲? -->
+                    <div class="diagnostic-promo-banner" id="diagnose-promo-widget">
+                        <div class="promo-content">
+                            <span class="promo-tag">3遺?臾대즺 吏꾨떒</span>
+                            <h3>?꾩쭅 ???섎㈃ ?좏삎??紐⑤Ⅴ?쒕굹??</h3>
+                            <p>?섎㈃ ?곹깭 ?먭??먭????듯빐 ???섎㈃ 臾몄젣???먯씤???뚯븙?섍퀬 留욎땄??7??猷⑦떞 媛?대뱶? 李⑤텇??誘뱀꽌 ?뚯썝??異붿쿇諛쏆븘 蹂댁꽭??</p>
+                        </div>
+                        <button class="btn btn-primary" id="diagnose-promo-btn">吏湲?吏꾨떒 ?쒖옉?섍린</button>
+                    </div>
+
+                    <!-- Daily Focus Card -->
+                    <div class="daily-hero-card" id="daily-focus-card">
+                        <div class="daily-hero-badge">TODAY'S SELECTION</div>
+                        <h2>?ㅻ뒛???뚮룄: ?대㈃??肉뚮━?대━湲?/h2>
+                        <p>?뺤꽌?곸쑝濡??붾뱾由щ뒗 ?쒓컙, ?吏???⑤떒?????덈뒗 ?섎Т泥섎읆 留덉쓬??怨좎젙?섍퀬 李⑤텇?섍쾶 ?명씉?⑸땲??</p>
+                        <div class="daily-hero-footer">
+                            <span class="meta-info"> 紐낆긽 ??10遺???臾대즺</span>
+                            <button class="btn btn-light play-audio-btn" data-title="?ㅻ뒛???뚮룄: ?대㈃??肉뚮━?대━湲? data-type="meditation" data-src="synthesized-waves">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                                </svg>
+                                諛붾줈 ?ｊ린
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category Tab Navigation -->
+                    <div class="category-tabs">
+                        <button class="tab-btn active" data-tab="meditation">紐낆긽 媛?대뱶</button>
+                        <button class="tab-btn" data-tab="sleep">?섎㈃ ?ㅽ넗由?/button>
+                        <button class="tab-btn" data-tab="sounds">ASMR<br>?ъ슫??誘뱀꽌</button>
+                        <button class="tab-btn" data-tab="move">?곗씪由?臾대툕</button>
+                        <button class="tab-btn" data-tab="youtube">鍮꾨뵒???곸긽愿 ?벟</button>
+                    </div>
+
+                    <!-- Content Cards Grid for Tabs -->
+                    <div class="tab-contents-container">
+                        <!-- MEDITATION TAB -->
+                        <div class="tab-pane active" id="tab-meditation">
+                            <div class="content-cards-grid">
+                                <div class="content-card">
+                                    <div class="card-image med-1">
+                                        <span class="badge duration">7遺?/span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>?명씉??泥リ구??/h4>
+                                        <p>泥섏쓬 紐낆긽???쒖옉?섎뒗 遺꾨뱾???꾪븳 媛???ъ슫 湲곗큹 ?명씉 紐낆긽 ?몄뀡.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="?명씉??泥リ구?? data-type="meditation" data-src="synthesized-waves">?ъ깮?섍린 ??/button>
+                                    </div>
+                                </div>
+                                <div class="content-card">
+                                    <div class="card-image med-2">
+                                        <span class="badge duration">12遺?/span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>遺덉븞媛먯쓣 蹂대궡???쒖꽑</h4>
+                                        <p>媛??????留됲엳??遺덉븞媛먯씠 ????媛먯젙???섎젮蹂대궡???쒓컖??紐낆긽.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="遺덉븞媛먯쓣 蹂대궡???쒖꽑" data-type="meditation" data-src="synthesized-rain">?ъ깮?섍린 ??/button>
+                                    </div>
+                                </div>
+                                <div class="content-card premium-locked">
+                                    <div class="card-image med-3">
+                                        <span class="badge duration">15遺?/span>
+                                        <span class="badge-premium-tag">?몣 Premium</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>?낅Т 吏묒쨷???뺣뒗 留덉씤?쒖뀑</h4>
+                                        <p>以묒슂???쇱젙???욌몢怨?二쇱쓽?μ쓣 理쒓퀬議곕줈 ?뚯뼱?щ━??二쇳뙆??紐낆긽.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="?낅Т 吏묒쨷???뺣뒗 留덉씤?쒖뀑" data-type="meditation" data-src="synthesized-bell">?좉툑 ?댁젣 & ?ｊ린 ??/button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SLEEP STORIES TAB -->
+                        <div class="tab-pane" id="tab-sleep">
+                            <div class="content-cards-grid">
+                                <div class="content-card">
+                                    <div class="card-image sleep-1">
+                                        <span class="badge duration">25遺?/span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>?쒖＜ 鍮꾩옄由쇱쓽 ?몃Ⅸ 諛?/h4>
+                                        <p>鍮??대┛ ?ㅼ쓬 ???쒖＜ 鍮꾩옄由쇱쓽 ?쒖썝???숇궡?뚭낵 諛붾엺 ?뚮━瑜??덉? ?좎옄由??댁빞湲?</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="?쒖＜ 鍮꾩옄由쇱쓽 ?몃Ⅸ 諛? data-type="sleep" data-src="synthesized-rain">?ъ깮?섍린 ??/button>
+                                    </div>
+                                </div>
+                                <div class="content-card premium-locked">
+                                    <div class="card-image sleep-2">
+                                        <span class="badge duration">40遺?/span>
+                                        <span class="badge-premium-tag">?몣 Premium</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>??섏닔瑜?嫄대꼫???쇨컙?댁감</h4>
+                                        <p>李⑤텇??李⑤쪣?뚭낵 ?④퍡 ?곗＜ ?덈㉧ 誘몄????멸퀎濡??좎븘媛???꾨뒔???곸긽 ?ㅽ넗由?</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="??섏닔瑜?嫄대꼫???쇨컙?댁감" data-type="sleep" data-src="synthesized-waves">?좉툑 ?댁젣 & ?ｊ린 ??/button>
+                                    </div>
+                                </div>
+                                <div class="content-card premium-locked">
+                                    <div class="card-image sleep-3">
+                                        <span class="badge duration">35遺?/span>
+                                        <span class="badge-premium-tag">?몣 Premium</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>?뚰봽??????씤 ?듬굹臾댁쭛</h4>
+                                        <p>?곕쑜??紐⑤떏遺덇낵 李살＜?꾩옄 ?볥뒗 ?뚮━媛 媛?앺븳 寃⑥슱 ?곗냽 ?몄븞???쇳몴.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="?뚰봽??????씤 ?듬굹臾댁쭛" data-type="sleep" data-src="synthesized-rain">?좉툑 ?댁젣 & ?ｊ린 ??/button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOUND MIXER TAB -->
+                        <div class="tab-pane" id="tab-sounds">
+                            <div class="mixer-intro">
+                                <p>媛??먯뿰 ?뚰뼢??蹂쇰ⅷ ?щ씪?대뜑瑜??쒖꽦?뷀븯怨?議곗젅?섏뿬 ?섎쭔???쒕꽕留덊떛 ?먮쭅 ?ъ슫?쒖뒪耳?댄봽瑜?留뚮뱶?몄슂.</p>
+                            </div>
+                            <div class="sound-mixer-panel">
+                                <div class="mixer-row">
+                                    <div class="mixer-info">
+                                        <span class="mixer-icon">?뙄</span>
+                                        <div class="mixer-desc">
+                                            <h5>諛붾떣媛 ?뚮룄 ?뚮━</h5>
+                                            <p>留덉쓬??李뚭볼湲곕? ?몄뼱媛 二쇰뒗 源딄퀬 泥?웾???뚮룄</p>
+                                        </div>
+                                    </div>
+                                    <div class="mixer-control">
+                                        <input type="range" min="0" max="100" value="0" class="mixer-slider" id="slider-wave" data-sound="wave">
+                                        <span class="slider-val">OFF</span>
+                                    </div>
+                                </div>
+                                <div class="mixer-row">
+                                    <div class="mixer-info">
+                                        <span class="mixer-icon">?뙢截?/span>
+                                        <div class="mixer-desc">
+                                            <h5>?꾨뒔???뀁쓽 鍮쀬냼由?/h5>
+                                            <p>?롮궗洹 ?꾩뿉 ?⑥뼱吏???뺢꺼??鍮쀬냼由?/p>
+                                        </div>
+                                    </div>
+                                    <div class="mixer-control">
+                                        <input type="range" min="0" max="100" value="0" class="mixer-slider" id="slider-rain" data-sound="rain">
+                                        <span class="slider-val">OFF</span>
+                                    </div>
+                                </div>
+                                <div class="mixer-row">
+                                    <div class="mixer-info">
+                                        <span class="mixer-icon">?뵒</span>
+                                        <div class="mixer-desc">
+                                            <h5>?곕쿋??紐낆긽 ?깆엵蹂?/h5>
+                                            <p>癒몃┸???〓뀗??源⑥썙二쇨퀬 吏꾨룞???④꺼二쇰뒗 紐낆긽??醫낆냼由?/p>
+                                        </div>
+                                    </div>
+                                    <div class="mixer-control">
+                                        <input type="range" min="0" max="100" value="0" class="mixer-slider" id="slider-bowl" data-sound="bowl">
+                                        <span class="slider-val">OFF</span>
+                                    </div>
+                                </div>
+                                <div class="mixer-row premium-locked">
+                                    <div class="mixer-info">
+                                        <span class="mixer-icon">?뵦</span>
+                                        <div class="mixer-desc">
+                                            <h5>??ν???紐⑤떏遺?(Premium)</h5>
+                                            <p>媛???꾨뒔??怨듦컙??留뚮뱾??二쇰뒗 ?μ옉 ????뚮━</p>
+                                        </div>
+                                    </div>
+                                    <div class="mixer-control">
+                                        <input type="range" min="0" max="100" value="0" class="mixer-slider" id="slider-fire" data-sound="fire" disabled>
+                                        <span class="slider-val">?몣 LOCKED</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mixer-actions">
+                                <button class="btn btn-secondary" id="mixer-reset-btn">紐⑤몢 ?꾧린</button>
+                                <button class="btn btn-primary" id="mixer-save-btn">誘뱀꽌 ?쒖꽦??/button>
+                            </div>
+                        </div>
+
+                        <!-- DAILY MOVE TAB -->
+                        <div class="tab-pane" id="tab-move">
+                            <div class="content-cards-grid">
+                                <div class="content-card">
+                                    <div class="card-image move-1">
+                                        <span class="badge duration">8遺?/span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>紐⑷낵 ?닿묠 由대젆???ㅽ듃?덉묶</h4>
+                                        <p>醫낆씪 紐⑤땲???욎뿉 援녹뼱?덈뜕 ?곸껜??援녹? 湲댁옣媛먯쓣 遺?쒕읇寃??댁냼?⑸땲??</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="紐⑷낵 ?닿묠 由대젆?? data-type="move" data-src="synthesized-bell">?쒖옉?섍린 ??/button>
+                                    </div>
+                                </div>
+                                <div class="content-card premium-locked">
+                                    <div class="card-image move-2">
+                                        <span class="badge duration">15遺?/span>
+                                        <span class="badge-premium-tag">?몣 Premium</span>
+                                    </div>
+                                    <div class="card-details">
+                                        <h4>?꾩떊 ?숇㈃ ?댁셿 ?붽?</h4>
+                                        <p>?좎옄由ъ뿉 ?ㅺ린 ???덉븸 ?쒗솚???뺢퀬 湲댁옣???湲??꾪븳 留ㅽ듃由ъ뒪 ?숈옉 肄붿뒪.</p>
+                                        <button class="btn btn-text play-audio-btn" data-title="?꾩떊 ?숇㈃ ?댁셿 ?붽?" data-type="move" data-src="synthesized-rain">?좉툑 ?댁젣 & ?쒖옉 ??/button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- YOUTUBE THERAPY TAB -->
+                        <div class="tab-pane" id="tab-youtube">
+                            <div class="youtube-tab-header-card">
+                                <h3>?꾨━誘몄뾼 鍮꾨뵒???뚮씪??愿 ?렗</h3>
+                                <p>?쒕쾭??蹂닿? 以묒씤 怨좏솕吏??ㅻ━吏???섎㈃ ?곸긽(Sleep Calm, Sleep Deep, Sleep Reset)?????댁뿉??臾댁븬異뺤쑝濡?利됱떆 ?ъ깮?⑸땲?? ?곗륫???먯뿰 ?뚮━(ASMR) 誘뱀꽌? 理쒖쟻?쇰줈 寃고빀?섏뿬 ?섎쭔???섎㈃ ?뚮씪?쇰? 寃쏀뿕??蹂댁꽭??</p>
+                            </div>
+                            
+                            <!-- Video Settings (Language Only) -->
+                            <div class="video-settings-panel" style="display: flex; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; flex-wrap: wrap;">
+                                <div class="setting-group" style="display: flex; flex-direction: column; gap: 0.5rem; flex: 1; min-width: 240px;">
+                                    <span class="setting-label" style="font-size: 0.75rem; font-weight: 700; color: #00b4d8; letter-spacing: 0.5px; text-transform: uppercase;">?뙋 肄섑뀗痢??몄뼱 ?ㅼ젙 (Content Language)</span>
+                                    <div class="setting-toggle-buttons" id="video-lang-toggle" style="display: flex; gap: 0.4rem;">
+                                        <button class="btn setting-toggle-btn active" data-lang="ko" style="padding: 0.5rem; font-size: 0.8rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.3rem; flex: 1; font-weight: 600;">
+                                            <span>?눖?눟 ?쒓뎅??踰꾩쟾</span>
+                                        </button>
+                                        <button class="btn setting-toggle-btn" data-lang="en" style="padding: 0.5rem; font-size: 0.8rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #8f94b5; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.3rem; flex: 1; font-weight: 600;">
+                                            <span>?눣?눡 English Version</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            
+                            <!-- YouTube Control Filter -->
+                            <div class="youtube-filters-panel">
+                                <div class="filter-group">
+                                    <span class="filter-label">?뚮쭏 遺꾨쪟</span>
+                                    <div class="filter-buttons" id="yt-filter-type">
+                                        <button class="filter-btn active" data-type="all">?꾩껜</button>
+                                        <button class="filter-btn" data-type="Calm">Sleep Calm (?낅㈃)</button>
+                                        <button class="filter-btn" data-type="Deep">Sleep Deep (?숇㈃)</button>
+                                        <button class="filter-btn" data-type="Reset">Sleep Reset (由щ벉)</button>
+                                    </div>
+                                </div>
+                                <div class="filter-group">
+                                    <span class="filter-label">?ъ깮 ?쒓컙</span>
+                                    <div class="filter-buttons" id="yt-filter-duration">
+                                        <button class="filter-btn active" data-duration="all">?꾩껜</button>
+                                        <button class="filter-btn" data-duration="3">3遺?(泥댄뿕)</button>
+                                        <button class="filter-btn" data-duration="30">30遺?/button>
+                                        <button class="filter-btn" data-duration="60">60遺?/button>
+                                        <button class="filter-btn" data-duration="180">180遺?/button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- YouTube Cards Grid -->
+                            <div class="content-cards-grid" id="youtube-videos-grid">
+                                <!-- JS?먯꽌 ?곗씠???명듃瑜?諛뷀깢?쇰줈 ?숈쟻?쇰줈 移대뱶瑜??뚮뜑留곹빀?덈떎. -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Interactive Widgets Column -->
+                <aside class="dash-sidebar-col">
+                    <!-- Daily Mood Logger Card -->
+                    <div class="sidebar-card widget-mood">
+                        <h4>?ㅻ뒛??湲곕텇 湲곕줉</h4>
+                        <p class="widget-subtitle">?꾩옱 媛먯젙???곗튂?섏뿬 留덉쓬???뚮룄瑜?泥댄겕??蹂댁꽭??</p>
+                        <div class="mood-selector">
+                            <button class="mood-btn" data-mood="calm" title="?됱삩??>
+                                <span class="mood-emoji">?삅</span>
+                                <span class="mood-name">?됱삩</span>
+                            </button>
+                            <button class="mood-btn" data-mood="happy" title="?됰났??>
+                                <span class="mood-emoji">??/span>
+                                <span class="mood-name">湲곗겏</span>
+                            </button>
+                            <button class="mood-btn" data-mood="anxious" title="遺덉븞??>
+                                <span class="mood-emoji">?삹</span>
+                                <span class="mood-name">遺덉븞</span>
+                            </button>
+                            <button class="mood-btn" data-mood="tired" title="?쇨낀??>
+                                <span class="mood-emoji">?샂</span>
+                                <span class="mood-name">?쇰줈</span>
+                            </button>
+                            <button class="mood-btn" data-mood="focused" title="吏묒쨷">
+                                <span class="mood-emoji">?렞</span>
+                                <span class="mood-name">吏묒쨷</span>
+                            </button>
+                        </div>
+                        <div id="mood-logged-msg" class="hidden-message">媛먯젙??湲곕줉?섏뿀?듬땲?? ??쒕낫??洹몃옒?꾩뿉 諛섏쁺?⑸땲??</div>
+                        <div class="mood-history-wrapper">
+                            <h5>理쒓렐 湲곕텇 ?쇱?</h5>
+                            <ul class="mood-history-list" id="mood-history-list">
+                                <li class="empty-state">?꾩쭅 湲곕줉??湲곕텇???놁뒿?덈떎.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Mini Breathe Widget Preview -->
+                    <div class="sidebar-card widget-breathe">
+                        <h4>媛꾩씠 ?명씉 ??대㉧</h4>
+                        <div class="mini-breathe-container">
+                            <div class="mini-bubble" id="mini-bubble-element">
+                                <span class="bubble-text" id="mini-bubble-text">以鍮?/span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm btn-block" id="mini-breathe-action-btn">?명씉 媛?대뱶 ?쒖옉</button>
+                    </div>
+
+                    <!-- Upgrade Premium CTA Card -->
+                    <div class="sidebar-card widget-upgrade" id="premium-sidebar-ad">
+                        <div class="upgrade-gradient-fill"></div>
+                        <div class="upgrade-content">
+                            <span class="upgrade-crown">?몣</span>
+                            <h4>K-WaveCare Premium</h4>
+                            <p>紐⑤뱺 紐낆긽 肄붿뒪, ?ㅽ봽?쇱씤 誘뱀꽌, 500媛??댁긽???좎옄由??ㅽ넗由щ? 紐⑤몢 臾댁젣?쒖쑝濡?媛먯긽?섏꽭??</p>
+                            <button class="btn btn-light btn-block" id="sidebar-upgrade-btn">?꾨━誘몄뾼 援щ룆?섍린</button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SECTION 2.5: SLEEP DIAGNOSIS (?먭?吏꾨떒) -->
+        <section id="sec-diagnose" class="view-section">
+            <div class="diagnosis-container">
+                <div class="diagnosis-header">
+                    <span class="pill-info">媛쒖씤?뺣낫 蹂댄샇 ??3遺??뚯슂</span>
+                    <h2>3遺??섎㈃ 嫄닿컯 ?먭?吏꾨떒</h2>
+                    <p>理쒓렐 2~4二??숈븞 寃れ? ?섎㈃ ?곹깭瑜?泥댄겕??蹂댁꽭?? ?섏쓽 ?섎㈃ ?μ븷 ?⑦꽩???뚯븙?섍퀬 理쒖쟻?붾맂 7??梨뚮┛吏瑜??앹꽦???쒕┰?덈떎.</p>
+                </div>
+
+                <div class="diagnosis-disclaimer">
+                    <strong>?좑툘 ?덈궡:</strong> 蹂??먭??먭?? ?쇰컲?곸씤 ?섎㈃ ?곕땲???뺣낫?⑹엯?덈떎. ?섑븰??吏꾨떒 諛?移섎즺瑜??泥댄븷 ???놁뒿?덈떎.
+                </div>
+
+                <!-- ?ㅻЦ吏 ?곸뿭 -->
+                <form class="diagnosis-questions-card" id="diag-form">
+                    <!-- JavaScript?먯꽌 ?숈쟻?쇰줈 吏덈Ц 移대뱶瑜?梨꾩썙 ?ｌ뒿?덈떎. -->
+                </form>
+
+                <!-- ?먭?吏꾨떒 寃곌낵 移대뱶 -->
+                <div class="diagnosis-result-card hidden" id="diagnosis-result-card">
+                    <div class="result-badge">吏꾨떒 遺꾩꽍 ?꾨즺</div>
+                    <h3 id="diagnosis-result-title">泥댄겕 遺꾩꽍 以?..</h3>
+                    <p class="result-score-text">珥?<span id="diagnosis-check-count">0</span>媛???ぉ??泥댄겕?섏뿀?듬땲??</p>
+                    <div class="result-desc-box" id="diagnosis-result-desc">
+                        <!-- ?섎㈃ ?좏삎 ?ㅻ챸 -->
+                    </div>
+
+                    <div class="recommended-routine-preview">
+                        <h4>?럞 異붿쿇 7??猷⑦떞 & 媛?대뱶</h4>
+                        <p id="diagnosis-recommended-routine-text">?뱀떊?먭쾶 ?꾩슂???섎㈃ 猷⑦떞 ?꾨줈洹몃옩?낅땲??</p>
+                        <div class="btn-row">
+                            <button class="btn btn-primary" id="activate-challenge-btn">異붿쿇 7??梨뚮┛吏 利됱떆 ?쒖옉?섍린</button>
+                            <button class="btn btn-secondary" onclick="window.print()">吏꾨떒 寃곌낵 ?몄뇙?섍린</button>
+                            <button class="btn btn-secondary" id="diagnose-reset-btn">泥섏쓬遺???ㅼ떆 吏꾨떒</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2.8: 7-DAY CHALLENGE (7??梨뚮┛吏) -->
+        <section id="sec-challenge" class="view-section">
+            <div class="challenge-container">
+                <div class="challenge-header">
+                    <span class="challenge-badge-title" id="challenge-type-badge">7-DAY ROUTINE</span>
+                    <h2 id="challenge-main-title">7???섎㈃ ?곕땲??梨뚮┛吏</h2>
+                    <p id="challenge-main-desc">?먭?吏꾨떒???듯빐 ?섎쭔???섎㈃ 猷⑦떞???쒖꽦?뷀빐蹂댁꽭??</p>
+                </div>
+
+                <div class="challenge-content-layout">
+                    <!-- Left Column: Day cards timeline -->
+                    <div class="challenge-timeline-panel" id="challenge-days-container">
+                        <!-- JavaScript?먯꽌 ?좏깮???좏삎(Calm, Deep, Reset)??留욎텛???숈쟻?쇰줈 7?쇱튂瑜??앹꽦?⑸땲?? -->
+                    </div>
+
+                    <!-- Right Column: Goal/Analytics summary card -->
+                    <div class="challenge-summary-panel">
+                        <div class="summary-card stat-tracking-widget">
+                            <h4>梨뚮┛吏 ?ъ꽦 ?꾪솴</h4>
+                            <div class="progress-ring-wrapper">
+                                <div class="progress-bar-bg-line">
+                                    <div class="progress-bar-fill-line" id="challenge-progress-bar" style="width: 0%;"></div>
+                                </div>
+                                <span class="progress-text-label" id="challenge-progress-text">誘몄옉??(0/7 ?꾨즺)</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-card print-box">
+                            <h4>?ㅽ봽?쇱씤 ?뚰겕遺??쒓났</h4>
+                            <p>?ㅻ쭏?명룿 ?붾㈃??硫由ы븯???꾨궇濡쒓렇 ?듦????숇㈃???뺤뒿?덈떎. 梨뚮┛吏 ?꾩껜 ?쇱젙???몄뇙?섏뿬 移⑤? 癒몃━留≪뿉 ?먭퀬 ?쒖슜??蹂댁꽭??</p>
+                            <button class="btn btn-secondary btn-block" onclick="window.print()">?뱿 7??梨뚮┛吏 ?꾩껜 ?쇱젙 ?몄뇙</button>
+                        </div>
+
+                        <div class="summary-card challenge-instructions">
+                            <h4>?뮕 猷⑦떞 ?ㅼ쿇 諛⑸쾿</h4>
+                            <ul>
+                                <li>留ㅼ씪 諛??좊뱾湲?30遺??꾩뿉 梨뚮┛吏???묒냽?⑸땲??</li>
+                                <li>?대떦 ?쇱감??**?ㅻ뒛??猷⑦떞** ?댁슜???뚮━ ?댁꽌 ?쎄퀬 ?ㅻ뵒?ㅻ? ?ъ깮?⑸땲??</li>
+                                <li>猷⑦떞 ?꾨즺 ??**?ㅻ뒛??泥댄겕** ??ぉ?ㅼ쓣 ?뺤씤?섍퀬 泥댄겕諛뺤뒪??泥댄겕?⑸땲??</li>
+                                <li>泥댄겕 ?꾨즺 ???섎㈃ ?먯닔媛 ?곷┰?섎ŉ ?곕땲???ㅽ듃由?씠 ?щ씪媛묐땲??</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: BREATHE DETAIL PAGE -->
+        <section id="sec-breathe" class="view-section">
+            <div class="breathe-page-container">
+                <div class="breathe-header">
+                    <h2>留욎땄 ?명씉 ?몃젅?대떇</h2>
+                    <p>湲댁옣???먯쑉?좉꼍怨꾨? 議곗젅?섏뿬 1遺??덉뿉 留덉쓬??二쇳뙆?섎? 媛?쇱븠?덈뒗 ?명씉 肄붿뒪?낅땲??</p>
+                </div>
+                <div class="breathe-layout">
+                    <!-- Config Side Panel -->
+                    <div class="breathe-config-panel">
+                        <h4>?명씉 湲곕쾿 ?좏깮</h4>
+                        <div class="breathe-presets">
+                            <button class="preset-btn active" data-preset="box" data-inhale="4" data-hold="4" data-exhale="4" data-rest="4">
+                                <h5>?곸옄 ?명씉 (Box Breathing)</h5>
+                                <p>?뺤떊??吏묒쨷 諛?湲닿툒 遺덉븞 ?듭젣 (4珥??명씉 - 4珥??뺤? - 4珥?諭됯린 - 4珥??뺤?)</p>
+                            </button>
+                            <button class="preset-btn" data-preset="relax" data-inhale="4" data-hold="7" data-exhale="8" data-rest="0">
+                                <h5>4-7-8 ?댁셿 ?명씉 (Relaxation)</h5>
+                                <p>?섎㈃ ?좊룄 諛?源딆? ?댁셿 ?곹깭 ?뚯엯 (4珥??명씉 - 7珥??뺤? - 8珥?諭됯린)</p>
+                            </button>
+                            <button class="preset-btn" data-preset="equal" data-inhale="5" data-hold="0" data-exhale="5" data-rest="0">
+                                <h5>?숇벑 ?명씉 (Equal Breathing)</h5>
+                                <p>?ㅽ듃?덉뒪 利됱떆 ?댁냼 諛??됱삩 ?뚮났 (5珥??명씉 - 5珥?諭됯린)</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Bubble Area -->
+                    <div class="breathe-main-panel">
+                        <div class="main-bubble-container">
+                            <div class="breathe-outer-glow"></div>
+                            <div class="main-breathe-bubble" id="breathe-bubble">
+                                <span class="breathe-status" id="breathe-status-text">以鍮?/span>
+                                <span class="breathe-timer" id="breathe-timer-text">4</span>
+                            </div>
+                        </div>
+                        <div class="breathe-controls">
+                            <button class="btn btn-primary btn-lg" id="breathe-start-btn">媛?대뱶 ?쒖옉</button>
+                            <button class="btn btn-secondary btn-lg hidden" id="breathe-stop-btn">?쇱떆 ?뺤?</button>
+                        </div>
+                        <p class="breathe-tip" id="breathe-tip-text">?쒖옉 踰꾪듉???꾨Ⅴ硫?遺?쒕윭??媛?대뱶媛 ?쒖옉?⑸땲??</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PRICING (MEMBERSHIP) -->
+        <section id="sec-pricing" class="view-section">
+            <div class="pricing-container">
+                <div class="pricing-header">
+                    <span class="pricing-badge">K-WAVECARE PREMIUM</span>
+                    <h2>?뱀떊???됱삩???꾪븳 ?꾨챸???ъ옄</h2>
+                    <p>?ㅽ듃?덉뒪瑜?鍮꾩슦怨?源딆? ?섎㈃???섏갼?????섎굹???댁뇿. 7??臾대즺 泥댄뿕 ??寃곗젙?섏꽭??</p>
+                </div>
+
+                <div class="pricing-cards">
+                    <!-- Plan 1 -->
+                    <div class="pricing-card">
+                        <div class="plan-header">
+                            <h3>?붽컙 踰좎씠吏?/h3>
+                            <span class="plan-price">9,900??span class="period">/??/span></span>
+                            <p class="plan-desc">媛蹂띻쾶 ?쒖옉?섏뿬 留덉쓬 梨숆? ?듦???留뚮뱾怨??띠쑝??遺?/p>
+                        </div>
+                        <div class="plan-divider"></div>
+                        <ul class="plan-features">
+                            <li>???듭떖 紐낆긽 媛?대뱶 100+媛?/li>
+                            <li>?뙢截?湲곕낯 ?먯뿰 ?뚰뼢 ?ъ슫??/li>
+                            <li>?뱤 ?곗씪由?湲곕텇 ?몃옒而?湲곕줉</li>
+                            <li>??以묎컙 愿묎퀬 ?몄텧 ?놁쓬</li>
+                        </ul>
+                        <button class="btn btn-secondary btn-block signup-plan-btn" data-plan="?붽컙 踰좎씠吏? data-price="9900">7??臾대즺 泥댄뿕 ?쒖옉</button>
+                    </div>
+
+                    <!-- Plan 2 (Popular) -->
+                    <div class="pricing-card popular">
+                        <div class="popular-tag">媛??留롮? ?좏깮</div>
+                        <div class="plan-header">
+                            <h3>?곌컙 ?꾨━誘몄뾼</h3>
+                            <span class="plan-price">59,000??span class="period">/??/span></span>
+                            <span class="plan-discount-badge">50% ?좎씤 (??4,900???곷떦)</span>
+                            <p class="plan-desc">袁몄????ㅽ듃?덉뒪 愿由ъ? 理쒖쟻???섎㈃ 吏?媛쒖꽑???먰븯?쒕뒗 遺?/p>
+                        </div>
+                        <div class="plan-divider"></div>
+                        <ul class="plan-features">
+                            <li>?몣 紐⑤뱺 ?섎㈃ ?ㅽ넗由?臾댁젣???좉툑 ?댁젣</li>
+                            <li>?럾截??ㅽ봽?쇱씤 誘뱀꽌 諛??꾩껜 ?먯뿰 ?뚰뼢 誘뱀떛</li>
+                            <li>?쭣 紐⑤뱺 ?紐?媛뺤궗 留덉뒪?고겢?섏뒪 ?댁슜</li>
+                            <li>?뮘 留ㅼ＜ ?낅뜲?댄듃?섎뒗 ?좉퇋 ?섎㈃ 肄섑뀗痢?/li>
+                            <li>?렞 1:1 留덉쓬 由ы룷???붽컙 遺꾩꽍 由ы룷??/li>
+                        </ul>
+                        <button class="btn btn-primary btn-block signup-plan-btn" data-plan="?곌컙 ?꾨━誘몄뾼" data-price="59000">7??臾대즺 泥댄뿕 ??援щ룆</button>
+                    </div>
+
+                    <!-- Plan 3 -->
+                    <div class="pricing-card">
+                        <div class="plan-header">
+                            <h3>?됱깮 ?뚯옣 ?뚯슱 硫ㅻ쾭??/h3>
+                            <span class="plan-price">199,000??span class="period">/1??/span></span>
+                            <p class="plan-desc">?됱깮 ?숈븞 異붽? 怨쇨툑 ?놁씠 留덉쓬 ?곕땲???쒕퉬?ㅻ? ?뚯옣?섍퀬 ?띠쑝??遺?/p>
+                        </div>
+                        <div class="plan-divider"></div>
+                        <ul class="plan-features">
+                            <li>?억툘 ?곴뎄??紐⑤뱺 ?꾨━誘몄뾼 湲곕뒫 臾대즺 ?댁슜</li>
+                            <li>?넅 ?ν썑 異쒖떆??紐⑤뱺 ?좉린??利됱떆 ?곸슜</li>
+                            <li>?㎏ ?됱깮 硫ㅻ쾭 ?꾩슜 ?꾨씪?대퉿 ?ㅻ뵒???쒓났</li>
+                            <li>?썳截??됱깮 VIP 怨좉컼 ?쇳꽣 ?곗꽑 吏???쒕퉬??/li>
+                        </ul>
+                        <button class="btn btn-secondary btn-block signup-plan-btn" data-plan="?됱깮 ?뚯옣 ?뚯슱 硫ㅻ쾭?? data-price="199000">?됱깮 硫ㅻ쾭 媛?낇븯湲?/button>
+                    </div>
+                </div>
+
+                <div class="pricing-faq">
+                    <h3>?먯＜ 臾삳뒗 吏덈Ц</h3>
+                    <div class="faq-grid">
+                        <div class="faq-item">
+                            <h4>Q. 臾대즺 泥댄뿕 湲곌컙???앸굹湲??꾩뿉 鍮꾩슜??泥?뎄?섎굹??</h4>
+                            <p>?꾨떃?덈떎. 7?쇱쓽 臾대즺 泥댄뿕 湲곌컙 以묒뿉???대뼚??寃곗젣???쇱뼱?섏? ?딆쑝硫? 寃곗젣 ???뚮┝ 臾몄옄瑜??듯빐 ?먯튂 ?딆쑝?쒕㈃ ?몄젣?좎? ?먰겢由?쑝濡?援щ룆??痍⑥냼?????덉뒿?덈떎.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Q. 援щ룆 痍⑥냼???대뼸寃??섎굹??</h4>
+                            <p>????硫ㅻ쾭??愿由??섏씠吏?먯꽌 ?몄젣???대뼡 ?꾩빟湲덈룄 ?놁씠 利됱떆 援щ룆???댁??섏떎 ???덉쑝硫? ?대? 寃곗젣???붿뿬 ?쇱닔 遺꾨쭔???뺤긽?곸쑝濡??댁슜??吏?띾맗?덈떎.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER & MARKETING TOOLKIT -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-branding">
+                <div class="footer-logo">
+                    <svg width="32" height="32" viewBox="0 0 100 100" class="logo-svg">
+                        <defs>
+                            <linearGradient id="footer-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#14b8a6"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="url(#footer-logo-grad)" stroke-width="8"/>
+                        <path d="M 25,50 Q 37.5,35 50,50 T 75,50" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round"/>
+                        <text x="50" y="55" font-family="'Inter', sans-serif" font-weight="900" font-size="12" fill="#e2e8f0" text-anchor="middle" dominant-baseline="central" letter-spacing="-0.9" paint-order="stroke fill" stroke="#0f172a" stroke-width="2" stroke-linejoin="round">K-WaveCare</text>
+                    </svg>
+                    <span>K-WaveCare</span>
+                </div>
+                <p>Wave of Care, Path of Recovery. 留덉씤???곕땲???붾（??/p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>?쒕퉬??/h5>
+                    <a href="#" class="f-link" onclick="document.querySelector('[data-section=home]').click(); return false;">??/a>
+                    <a href="#" class="f-link" onclick="document.querySelector('[data-section=dashboard]').click(); return false;">??쒕낫??/a>
+                    <a href="#" class="f-link" onclick="document.querySelector('[data-section=diagnose]').click(); return false;">?섎㈃ ?먭?吏꾨떒</a>
+                    <a href="#" class="f-link" onclick="document.querySelector('[data-section=challenge]').click(); return false;">7??梨뚮┛吏</a>
+                </div>
+                <div class="footer-col">
+                    <h5>?뚰듃?덉떗</h5>
+                    <button class="btn-text-link" id="kakaotalk-share-btn" style="color: #fae100; font-weight: bold; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.3rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fae100" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 3C6.477 3 2 6.582 2 11c0 2.617 1.483 4.945 3.774 6.368-.178.647-.643 2.478-.667 2.585-.03.13.045.26.17.26.04 0 .08-.01.12-.032 1.343-.883 3.018-2.025 3.49-2.355C9.88 17.925 10.92 18 12 18c5.523 0 10-3.582 10-8s-4.477-8-10-8z"/>
+                        </svg>
+                        移댁뭅?ㅽ넚?쇰줈 怨듭쑀?섍린
+                    </button>
+                    <button class="btn-text-link" id="youtube-toolkit-btn">?뱼 ?좏뒠釉??щ━?먯씠???띾낫 ?댄궥</button>
+                    <a href="mailto:emotionbraindivine@gmail.com" class="f-link">鍮꾩쫰?덉뒪 ?쒗쑕 臾몄쓽</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-disclaimer">
+            <p>짤 2026 K-WaveCare. All rights reserved. | 臾몄쓽: 010-3039-3252 / sandulsori@naver.com</p>
+            <p class="medical-warning">蹂??쒕퉬?ㅻ뒗 ?쇰컲 嫄닿컯 ?뺣낫 諛??곕땲??愿由ъ슜 肄섑뀗痢좎씠硫? ?섑븰??吏꾨떒?대굹 移섎즺瑜???좏븯吏 ?딆뒿?덈떎.</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING FOOTER PLAYER -->
+    <div class="floating-player-bar hidden" id="global-player">
+        <div class="player-container">
+            <div class="player-now-playing">
+                <span class="player-icon" id="player-indicator-icon">?쭣?띯셽截?/span>
+                <div class="player-track-info">
+                    <h5 id="player-title">?ㅻ뒛???뚮룄: ?대㈃??肉뚮━?대━湲?/h5>
+                    <span id="player-type">紐낆긽 媛?대뱶 ??10遺?/span>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button class="player-btn" id="player-btn-prev" title="?댁쟾">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6L18 18V6z"/></svg>
+                </button>
+                <button class="player-btn play-pause-main" id="player-btn-play" title="?ъ깮">
+                    <!-- Play Icon -->
+                    <svg class="play-svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <!-- Pause Icon (hidden by default) -->
+                    <svg class="pause-svg hidden" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <button class="player-btn" id="player-btn-next" title="?ㅼ쓬">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+            </div>
+            <div class="player-progress-area">
+                <span class="time-elapsed" id="player-time-current">00:00</span>
+                <div class="progress-bar-container" id="player-progress-bg">
+                    <div class="progress-bar-fill" id="player-progress-fill"></div>
+                </div>
+                <span class="time-total" id="player-time-total">10:00</span>
+            </div>
+            <div class="player-extra">
+                <div class="volume-container">
+                    <span>?뵄</span>
+                    <input type="range" min="0" max="100" value="70" class="vol-slider" id="player-volume">
+                </div>
+                <button class="btn btn-sm btn-secondary" id="player-btn-close">?リ린</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBSCRIPTION MOCK PAYMENT DIALOG -->
+    <div class="modal-overlay hidden" id="payment-modal">
+        <div class="modal-dialog">
+            <button class="modal-close" id="payment-modal-close">&times;</button>
+            <div class="payment-modal-content">
+                <div class="payment-modal-header">
+                    <span class="brand-sub">K-WAVECARE PREMIUM</span>
+                    <h3>?덉쟾 寃곗젣 ?쒕??덉씠??/h3>
+                    <p class="plan-selected-summary">?좏깮??援щ룆 ?곹뭹: <strong id="modal-plan-name">?곌컙 ?꾨━誘몄뾼</strong> (<span id="modal-plan-price">59,000</span>??</p>
+                </div>
+
+                <!-- ?곗뼱 ?붽툑 ?좏깮 移대뱶 ?듯빀 (?ъ슫 ?묎렐 諛??꾪솚 ?좊룄) -->
+                <div class="modal-plan-selector">
+                    <h4>?먰븯?쒕뒗 ?붽툑???뚮옖???좏깮??二쇱꽭??/h4>
+                    <div class="modal-plans-grid">
+                        <div class="modal-plan-card" data-plan="7??吏묒쨷 猷⑦떞 ?꾩슜 ?⑥뒪" data-price="19900" id="modal-plan-routine">
+                            <span class="m-plan-title">7??猷⑦떞 ?꾩슜 ?⑥뒪</span>
+                            <span class="m-plan-price">19,900??/span>
+                            <span class="m-plan-desc">吏꾨떒???섎㈃ 梨뚮┛吏 ?됱깮 ?뚯옣</span>
+                        </div>
+                        <div class="modal-plan-card active" data-plan="?곌컙 ?꾨━誘몄뾼" data-price="59000" id="modal-plan-annual">
+                            <span class="m-plan-tag">?멸린 ?뵦</span>
+                            <span class="m-plan-title">?곌컙 ?꾨━誘몄뾼 硫ㅻ쾭??/span>
+                            <span class="m-plan-price">59,000??/span>
+                            <span class="m-plan-desc">?꾩껜 ?ㅻ뵒??& 梨뚮┛吏 1???댁슜</span>
+                        </div>
+                        <div class="modal-plan-card" data-plan="?붽컙 踰좎씠吏? data-price="9900" id="modal-plan-monthly">
+                            <span class="m-plan-title">?붽컙 踰좎씠吏?援щ룆</span>
+                            <span class="m-plan-price">9,900????/span>
+                            <span class="m-plan-desc">留ㅼ썡 ?⑸━?곸씤 湲덉븸?쇰줈 ?곕땲??愿由?/span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-methods">
+                    <h4>寃곗젣 ?섎떒 ?좏깮</h4>
+                    <div class="methods-grid">
+                        <button class="pay-method-btn active" data-method="toss">
+                            <span class="pay-logo toss">Toss</span> pay
+                        </button>
+                        <button class="pay-method-btn" data-method="kakao">
+                            <span class="pay-logo kakao">移댁뭅?ㅽ럹??/span>
+                        </button>
+                        <button class="pay-method-btn" data-method="card">
+                            ?좎슜/泥댄겕移대뱶
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toss / Kakao Simple Pay Flow -->
+                <div class="pay-form-wrapper" id="simple-pay-form">
+                    <p class="form-tip">媛꾪렪 寃곗젣媛 ?쒖꽦?붾릺?덉뒿?덈떎. ?꾨옒 踰꾪듉???뚮윭 紐⑥쓽 寃곗젣瑜?吏꾪뻾?섏꽭??</p>
+                    <div class="simulated-payment-screen">
+                        <div class="sim-screen-title">媛꾪렪 寃곗젣 ?뱀씤 ?붿껌</div>
+                        <div class="sim-price-info">
+                            <span>寃곗젣 湲덉븸</span>
+                            <strong id="sim-modal-price">59,000??/strong>
+                        </div>
+                        <div class="sim-user-phone">
+                            <label for="user-phone">?대???踰덊샇 ?낅젰</label>
+                            <input type="tel" id="user-phone" value="010-1234-5678" placeholder="010-0000-0000">
+                        </div>
+                        <p class="sim-warning-msg">?좑툘 蹂??섏씠吏??紐⑥쓽 寃곗젣 ?쒕??덉씠?곗엯?덈떎. ?ㅼ젣 鍮꾩슜? 泥?뎄?섏? ?딆뒿?덈떎.</p>
+                    </div>
+                </div>
+
+                <!-- Credit Card Flow -->
+                <div class="pay-form-wrapper hidden" id="card-pay-form">
+                    <div class="card-form-grid">
+                        <div class="form-group">
+                            <label for="card-num">移대뱶 踰덊샇</label>
+                            <input type="text" id="card-num" placeholder="1234-5678-1234-5678" value="4579-2244-1239-0044">
+                        </div>
+                        <div class="form-row-half">
+                            <div class="form-group">
+                                <label for="card-expiry">?좏슚 湲곌컙 (MM/YY)</label>
+                                <input type="text" id="card-expiry" placeholder="MM/YY" value="12/29">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvc">CVC</label>
+                                <input type="password" id="card-cvc" placeholder="***" value="123">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-modal-footer">
+                    <button class="btn btn-secondary" id="payment-cancel-btn">寃곗젣 痍⑥냼</button>
+                    <button class="btn btn-primary" id="payment-submit-btn">?덉쟾寃곗젣 ?뱀씤?섍린</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YOUTUBE VIDEO PLAYER MODAL -->
+    <div class="modal-overlay hidden" id="video-player-modal">
+        <div class="modal-dialog video-dialog">
+            <button class="modal-close" id="video-modal-close">&times;</button>
+            <div class="video-modal-content">
+                <div class="video-modal-header">
+                    <span class="brand-sub" id="video-modal-category">Sleep Calm</span>
+                    <h3 id="video-modal-title">?섎㈃ ?곸긽 ?ъ깮</h3>
+                </div>
+                <div class="video-iframe-container">
+                    <!-- Local HTML5 Video Player -->
+                    <video id="video-local" controls autoplay style="width: 100%; height: 100%; border-radius: 12px; display: none; object-fit: contain; background: #000;" controlsList="nodownload"></video>
+                </div>
+                <div class="video-modal-footer">
+                    <button class="btn btn-secondary" id="video-btn-stop" style="width: 100%; padding: 0.8rem; font-size: 1rem; font-weight: 700; background: rgba(255, 112, 166, 0.15); border: 1px solid rgba(255, 112, 166, 0.4); color: #ff70a6; border-radius: 30px; cursor: pointer; transition: all 0.3s ease; margin-bottom: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                        ?썞 ?곸긽 ?ъ깮 醫낅즺 諛??붾㈃ ?リ린 (Stop)
+                    </button>
+                    <p class="video-session-msg" style="margin-top: 0.5rem; font-size: 0.8rem; color: #8f94b5; line-height: 1.4; text-align: center;">?뵄 ?곸긽 ?쒖껌 ????쒕낫?쒖쓽 'ASMR ?ъ슫??誘뱀꽌' ??뿉???섎쭔???먯뿰?뚮━瑜?誘몃━ ?ㅼ젙???먮㈃, ?곸긽怨??④퍡 媛먯긽?섏떎 ???덉뒿?덈떎.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YOUTUBE MARKETING TOOLKIT MODAL -->
+    <div class="modal-overlay hidden" id="youtube-modal">
+        <div class="modal-dialog marketing-dialog">
+            <button class="modal-close" id="youtube-modal-close">&times;</button>
+            <div class="payment-modal-content">
+                <div class="payment-modal-header">
+                    <span class="brand-sub">K-WAVECARE MARKETING</span>
+                    <h3>?좏뒠釉??щ━?먯씠???띾낫 臾멸뎄</h3>
+                    <p>???좏뒠釉?梨꾨꼸???곸긽 ?ㅻ챸??대굹 怨좎젙 ?볤???蹂듭궗?섏뿬 遺숈뿬?ｌ쓣 ???덈뒗 ?먰겢由?留덉???移댄뵾 ?댄궥?낅땲?? ?몃옒?쎄낵 ?섏씡??洹밸??뷀븯?몄슂!</p>
+                </div>
+                
+                <div class="toolkit-sections">
+                    <div class="toolkit-card">
+                        <div class="toolkit-title-row">
+                            <h4>?뱥 ?좏뒠釉??곸긽 ?ㅻ챸? 移댄뵾</h4>
+                            <button class="btn btn-secondary btn-sm copy-toolkit-btn" data-target="yt-desc-text">?먰겢由?蹂듭궗</button>
+                        </div>
+                        <pre class="copy-text-area" id="yt-desc-text">?좎씠 ???ㅼ? ?딄굅?? ?먮떎媛 ?먯＜ 源④굅?? ?꾩묠??媛쒖슫?섏? ?딆쑝?좉???
+癒쇱? ?꾨옒 K-WaveCare ?섎㈃ 嫄닿컯 ?먭??먭??먯꽌 ?꾩옱 ?섏쓽 ?섎㈃ ?곹깭瑜??뺤씤?대낫?몄슂.
+
+?뱦 [K-WaveCare 3遺??섎㈃ 嫄닿컯 ?먭??먭?]
+?몛 https://sleep.k-wavecare.com
+
+?먭??먭? ?꾩뿉???섏쓽 ?섎㈃ ?좏삎??留욌뒗 Sleep Calm, Sleep Deep, Sleep Reset 留욎땄 ?꾨줈洹몃옩怨?7??梨뚮┛吏???쒖옉??蹂댁떎 ???덉뒿?덈떎.</pre>
+                    </div>
+
+                    <div class="toolkit-card">
+                        <div class="toolkit-title-row">
+                            <h4>?뱦 ?좏뒠釉?怨좎젙 ?볤? 移댄뵾</h4>
+                            <button class="btn btn-secondary btn-sm copy-toolkit-btn" data-target="yt-comment-text">?먰겢由?蹂듭궗</button>
+                        </div>
+                        <pre class="copy-text-area" id="yt-comment-text">理쒓렐 ?좎씠 ?????ㅺ굅???먯＜ 源⑥떊?ㅻ㈃, 癒쇱? K-WaveCare ?섎㈃ ?먭??먭????대낫?몄슂. 
+?몛 https://sleep.k-wavecare.com
+
+?먭??먭? ?꾩뿉?????좏삎??留욌뒗 ?섎㈃ ?곕땲???꾨줈洹몃옩 諛?7???댁셿 媛?대뱶??利됱떆 ?뺤씤?섏떎 ???덉뒿?덈떎.</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SYSTEM ALERTS -->
+    <div class="toast-notification hidden" id="toast-message"></div>
+
+    <script src="file:///C:/Users/USER/Desktop/Wave Care/app.js"></script>
+</body>
+</html>
+
+
+<script>
+window.onerror = function(msg) {
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var f = fso.CreateTextFile("C:\\Users\\USER\\Desktop\\Wave Care\\debug_out.txt", true);
+    f.WriteLine("Error: " + msg);
+    f.Close();
+};
+window.onload = function() {
+    var fso = new ActiveXObject("Scripting.FileSystemObject");
+    var f = fso.CreateTextFile("C:\\Users\\USER\\Desktop\\Wave Care\\debug_out.txt", true);
+    var el = document.getElementById('sec-diagnose');
+    f.WriteLine(el ? el.innerHTML : "null");
+    f.Close();
+    window.close();
+};
+</script>

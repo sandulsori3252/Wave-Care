@@ -1,0 +1,87 @@
+﻿ine number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1950:                 } else {
+1951:                     playYoutubeVideoInApp(video);
+1952:                 }
+1953:             });
+1954: 
+1955:             DOM.ytVideosGrid.appendChild(card);
+1956:         });
+1957:     }
+1958: 
+1959:     // Play Video in App Modal
+1960:     function playYoutubeVideoInApp(video) {
+1961:         if (!DOM.videoPlayerModal) return;
+1962: 
+1963:         // Reset elements
+1964:         DOM.videoIframe.src = '';
+1965:         if (DOM.videoLocal) {
+1966:             DOM.videoLocal.src = '';
+1967:             DOM.videoLocal.style.display = 'none';
+1968:         }
+1969:         DOM.videoIframe.classList.add('hidden');
+1970:         
+1971:         const fallbackEl = document.getElementById('video-fallback');
+1972:         const guideEl = document.getElementById('server-guide-box');
+1973:         if (fallbackEl) fallbackEl.classList.add('hidden');
+1974:         if (guideEl) guideEl.classList.add('hidden');
+1975: 
+1976:         const displayTitle = currentVideoSource === 'local'
+1977:             ? (currentVideoLang === 'ko' 
+1978:                 ? `${video.duration}분 ${video.type} 세션 (로컬)` 
+1979:                 : `${video.duration}m ${video.type} Session (Local)`)
+1980:             : video.title;
+1981: 
+1982:         if (DOM.videoModalCategory) DOM.videoModalCategory.textContent = `Sleep ${video.type} | ${video.duration}분 명상`;
+1983:         if (DOM.videoModalTitle) DOM.videoModalTitle.textContent = displayTitle;
+1984: 
+1985:         if (currentVideoSource === 'local') {
+1986:             if (DOM.videoLocal) 
+<truncated 1900 bytes>
+측 믹서의 자연소리와 조합해 보세요!`);
+2016:             }
+2017:         }
+2018: 
+2019:         DOM.videoPlayerModal.classList.remove('hidden');
+2020:         
+2021:         videoStartTime = Date.now();
+2022:         activePlayingVideo = video;
+2023:     }
+2024: 
+2025:     // Stop Video
+2026:     function stopYoutubeVideo() {
+2027:         if (!DOM.videoPlayerModal) return;
+2028: 
+2029:         if (activePlayingVideo && videoStartTime > 0) {
+2030:             const elapsedMs = Date.now() - videoStartTime;
+2031:             const elapsedMinutes = Math.round(elapsedMs / 60000);
+2032:             
+2033:             if (elapsedMinutes > 0) {
+2034:                 state.userStats.minutes += elapsedMinutes;
+2035:                 state.userStats.sessions += 1;
+2036:                 saveStats();
+2037:                 updateStatsUI();
+2038:                 showToast(`🧘 수면 영상 시청 통계가 기록되었습니다: +${elapsedMinutes}분 (+1 세션)`);
+2039:             }
+2040:         }
+2041: 
+2042:         DOM.videoIframe.src = '';
+2043:         if (DOM.videoLocal) {
+2044:             DOM.videoLocal.pause();
+2045:             DOM.videoLocal.src = '';
+2046:             DOM.videoLocal.style.display = 'none';
+2047:         }
+2048:         
+2049:         // Hide fallback elements when closing
+2050:         const fallbackEl = document.getElementById('video-fallback');
+2051:         const guideEl = document.getElementById('server-guide-box');
+2052:         if (fallbackEl) fallbackEl.classList.add('hidden');
+2053:         if (guideEl) guideEl.classList.add('hidden');
+2054: 
+2055:         DOM.videoPlayerModal.classList.add('hidden');
+2056:         activePlayingVideo = null;
+2057:         videoStartTime = 0;
+2058:     }
+2059: 
+2060:     // Setup YouTube/Local Filter UI Events
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+"}
